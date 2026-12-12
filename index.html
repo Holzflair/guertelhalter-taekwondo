@@ -57,7 +57,18 @@
  #panel .send{display:block;width:100%;font-size:15px;font-weight:600;border:0;border-radius:12px;padding:13px 12px;background:var(--esp);color:#fff;cursor:pointer;line-height:1.3;box-shadow:0 4px 14px rgba(43,29,20,.18)}
  #panel .send:hover{background:var(--mes)}
  #panel #sent{color:#2e6b34;font-size:13px}
- #panel #sendtxt{display:block;width:100%;box-sizing:border-box;height:150px;margin-top:8px;font:12px/1.4 ui-monospace,Consolas,monospace;border:1px solid var(--lin);border-radius:9px;padding:7px;background:#fdfbf8;color:var(--esp)}
+ #panel .kf{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--lin);border-radius:10px;background:#fdfbf8;color:var(--esp);resize:vertical}
+ #panel .kf.fehlt{border-color:#b3452b;background:#fff3ef}
+ #panel .falle{position:absolute;left:-9999px;opacity:0}
+ #panel #sent.warn{color:#a2401f} #panel #sent.ok{color:#2e6b34;font-weight:600}
+ #panel .zweit{display:block;width:100%;margin-top:8px;padding:10px;border:1.5px solid var(--mes);border-radius:10px;background:#fff;color:var(--esp);cursor:pointer;font-weight:600}
+ #panel .recht{border:0;background:none;padding:0;font-size:12px;color:var(--mut);text-decoration:underline;cursor:pointer}
+ dialog{box-sizing:border-box;width:min(520px,calc(100% - 32px));max-height:85vh;overflow:auto;border:0;border-radius:18px;padding:22px 20px 18px;background:var(--ww);color:var(--esp);box-shadow:0 20px 60px rgba(30,20,12,.35)}
+ dialog::backdrop{background:rgba(30,20,12,.55)}
+ dialog h2{font-family:var(--ser);font-size:21px;margin:0 0 10px} dialog h3{font-size:14px;margin:14px 0 4px} dialog p{margin:0;font-size:13.5px;line-height:1.55}
+ dialog .knoepfe{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:18px}
+ dialog .knoepfe button{font-weight:600;border:1px solid var(--esp);border-radius:999px;padding:10px 20px;background:#fff;color:var(--esp);cursor:pointer}
+ dialog .knoepfe button:last-child{background:var(--esp);color:#fff}
  #panel .note{margin:0 4px;font-size:12px;color:var(--mut)}
  #panel .kontakt{margin-top:auto;padding:8px 4px 0;border-top:1px solid var(--lin);font-size:11.5px;line-height:1.6;color:var(--mut)}
  #panel .kontakt a{color:var(--mut);text-decoration:none;border-bottom:1px solid #d8c7ab}
@@ -176,13 +187,39 @@
  <div class="card"><h3><i>3</i>Gürtel und Wörter</h3><div id="rows"></div>
   <small>Schalter = Gürtel zeigen · Farbpunkt antippen = Farbe wählen</small></div>
  <div class="card"><h3><i>4</i>Entwurf senden</h3>
+  <input type="text" id="kName" class="kf" autocomplete="name" placeholder="Dein Name" aria-label="Dein Name" maxlength="60">
+  <input type="email" id="kMail" class="kf" autocomplete="email" placeholder="Deine E-Mail-Adresse" aria-label="Deine E-Mail-Adresse" maxlength="80">
+  <input type="tel" id="kTel" class="kf" autocomplete="tel" placeholder="Telefon (freiwillig)" aria-label="Telefon, freiwillig" maxlength="30">
+  <textarea id="kText" class="kf" rows="3" placeholder="Nachricht (freiwillig)" aria-label="Nachricht, freiwillig" maxlength="1500"></textarea>
+  <input type="checkbox" id="kFalle" class="falle" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button type="button" id="send" class="send">Meinen Gürtelhalter an Holzflair Ortenau senden</button>
   <small id="sent" role="status" hidden></small>
-  <textarea id="sendtxt" readonly hidden aria-label="Zusammenfassung deines Entwurfs"></textarea>
+  <div id="mailWeg" hidden>
+   <small><b>Notfall-Weg per E-Mail:</b> erst die Datei herunterladen, dann eine Mail an holzbox@holzflair-ortenau.de öffnen und die Datei anhängen.</small>
+   <button type="button" id="bPaket" class="zweit">1. Datei herunterladen (ZIP)</button>
+   <button type="button" id="bMail" class="zweit">2. E-Mail öffnen</button>
+  </div>
+  <small>Beim Senden werden dein Entwurf, deine Angaben und dein Logo über Google an Holzflair Ortenau übertragen. <button type="button" class="recht" data-recht="mDatenschutz">Datenschutz</button> · <button type="button" class="recht" data-recht="mImpressum">Impressum</button></small>
  </div>
  <p class="note">Deine Änderungen merkt sich die Seite auf diesem Gerät. Die echte Laserdatei macht Holzflair Ortenau nach deinem Entwurf.</p>
  <div class="kontakt"><b id="preis">Preis 79 €</b> · mit Logo-Gravur 89 €<br>Fragen? Daniel Parden · Holzflair Ortenau · Tel./WhatsApp <a href="https://wa.me/4915565477743" target="_blank" rel="noopener">+49 155 65477743</a> · <a href="mailto:kontakt@holzflair-ortenau.de?subject=Mein%20G%C3%BCrtelhalter%20aus%20Holz" target="_blank" rel="noopener">kontakt@holzflair-ortenau.de</a></div>
 </div>
+<dialog id="frage" aria-labelledby="frageTitel"><h2 id="frageTitel"></h2><p id="frageText"></p><div class="knoepfe" id="frageKnoepfe"></div></dialog>
+<dialog id="mImpressum" aria-label="Impressum"><h2>Impressum</h2>
+ <h3>Diensteanbieter (§ 5 DDG)</h3><p>Daniel Parden · Holzflair Ortenau<br>Im Baumannsbündt 8, 77743 Neuried, Deutschland</p>
+ <h3>Kontakt</h3><p>Telefon: +49 155 65477743<br>E-Mail: kontakt@holzflair-ortenau.de</p>
+ <h3>Umsatzsteuer</h3><p>Kleinunternehmer gemäß § 19 UStG (keine Umsatzsteuer-Ausweisung).</p>
+ <h3>Verantwortlich nach § 18 Abs. 2 MStV</h3><p>Daniel Parden, Im Baumannsbündt 8, 77743 Neuried.</p>
+ <h3>Verbraucherstreitbeilegung</h3><p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+ <div class="knoepfe"><button type="button" class="zu">Schließen</button></div></dialog>
+<dialog id="mDatenschutz" aria-label="Datenschutzerklärung"><h2>Datenschutzerklärung</h2>
+ <h3>1. Verantwortlicher</h3><p>Daniel Parden · Holzflair Ortenau, Im Baumannsbündt 8, 77743 Neuried · kontakt@holzflair-ortenau.de.</p>
+ <h3>2. Aufruf der Seite</h3><p>Die Seite wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Das 3D-Programm und die Schriften werden von jsDelivr (jsdelivr.com) geladen. Beide verarbeiten dabei technisch notwendige Daten wie die IP-Adresse (Art. 6 Abs. 1 lit. f DSGVO). Es gibt keine Tracking-Dienste und keine Werbe-Cookies.</p>
+ <h3>3. Deine Anfrage</h3><p>Entwurf, Kontaktdaten und Logo bleiben bis zum Klick auf „Senden“ nur in deinem Browser. Beim Senden werden sie über Google Apps Script / Gmail (Google Ireland Ltd. / Google LLC, USA; EU-US Data Privacy Framework und EU-Standardvertragsklauseln) in unser E-Mail-Postfach übertragen, um deine Anfrage zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO). Zur technischen Aufbereitung (z. B. Erstellen der Entwurfs- und Laserdateien) können Automatisierungs- und KI-Werkzeuge eingesetzt werden.</p>
+ <h3>4. Speicherdauer</h3><p>Kommt kein Auftrag zustande, löschen wir die Daten nach spätestens 6 Monaten. Bei Aufträgen gelten die gesetzlichen Aufbewahrungsfristen.</p>
+ <h3>5. Speicherung auf deinem Gerät</h3><p>Dein Entwurf (ohne Kontaktdaten und Logo) wird im Browser gemerkt, damit du später weitermachen kannst. Er verschwindet, wenn du die Browserdaten löschst.</p>
+ <h3>6. Deine Rechte</h3><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Schreib uns an kontakt@holzflair-ortenau.de.</p>
+ <div class="knoepfe"><button type="button" class="zu">Schließen</button></div></dialog>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -220,7 +257,7 @@ const BC = D.blockCfg;
 let logoH = Math.min(BC.baseH + BC.maxExtra, Math.max(BC.baseH, (SAVED && +SAVED.logoH) || BC.logoH || BC.baseH));
 const extra = () => fieldMode === 'logo' ? Math.round(logoH - BC.baseH) : 0;   // so viel wächst der Mittelblock nach oben
 let fieldText = (SAVED && typeof SAVED.fieldText === 'string') ? SAVED.fieldText : (fieldMode === 'text' ? D.feld : '');
-let logoImg = null, texRef = null;
+let logoImg = null, logoDatei = null, texRef = null;
 function drawTex() {
   tg.setTransform(1, 0, 0, 1, 0, 0); tg.drawImage(woodBase, 0, 0);
   tg.save(); tg.scale(PX, PX); tg.translate(-BB.x0, -BB.y0);
@@ -497,7 +534,7 @@ flw.onclick = () => fl.click();
 fl.onchange = () => {
   const file = fl.files[0]; if (!file) return;
   const r = new FileReader();
-  r.onload = () => { const im = new Image(); im.onload = () => { logoImg = im; flw.textContent = file.name + ' (anderes wählen …)'; drawTex(); }; im.src = r.result; };
+  r.onload = () => { const im = new Image(); im.onload = () => { logoImg = im; logoDatei = { name: file.name, url: r.result }; flw.textContent = file.name + ' (anderes wählen …)'; drawTex(); }; im.src = r.result; };
   r.readAsDataURL(file);
 };
 const swBg = k => { const c = BELT_OPTS[k]; return c.length > 1 ? 'linear-gradient(180deg,' + c[0] + ' 50%,' + c[1] + ' 50%)' : c[0]; };
@@ -525,38 +562,220 @@ D.belts.forEach((b, i) => {
   wt.addEventListener('input', () => { curWords[i] = clean(wt.value); later(); });
   row.querySelector('select').onchange = e => { const m = beltMeshes[i]; m.material.forEach(x => { if (x.map) x.map.dispose(); x.dispose(); }); m.material = beltMats(BELT_OPTS[e.target.value]); curColors[i] = e.target.value; save(); };
 });
-// ---------- Entwurf senden: Zusammenfassung kopieren, Kunde fügt sie in WhatsApp/Mail ein ----------
+const SENDE_URL = 'https://script.google.com/macros/s/AKfycbzBiCdPU7mm3k1VD0nnv6_GzcSX4Nz70KEdWUI7pzof_n68zZktXPThSGfS5ut174sv/exec', MAIL = 'holzbox@holzflair-ortenau.de';
+// ---------- Entwurf senden: Anfrage-Paket als E-Mail an Holzflair Ortenau (wie beim Holzbox-Konfigurator) ----------
+// Wird von baue_3d.js in die Seite eingesetzt und läuft im selben Gültigkeitsbereich wie die 3D-Ansicht.
+// Empfänger ist das Google-Skript „Holzbox New Mail“ (Anfrage-Nummern TKD-XXXXXX).
+const $ = id => document.getElementById(id);
 const titleCase = s => s.toLowerCase().replace(/(^|[\s-])(\S)/g, (m, a, b) => a + b.toUpperCase());
 const owner = n => { if (!n) return 'Mein'; const t = titleCase(n); return /[sßxz]$/i.test(t) ? t + '’' : t + 's'; };
 const cm = mm => (mm / 10).toFixed(1).replace('.', ',');
-function summary() {
-  const L = [owner(curName) + ' Gürtelhalter aus Holz', '',
+const preis = () => fieldMode === 'logo' ? 89 : 79;
+const kontakt = () => ({ name: $('kName').value.trim(), mail: $('kMail').value.trim(), telefon: $('kTel').value.trim(), text: $('kText').value.trim() });
+
+// Größe des Logos auf der Platte in mm (gleiche Rechnung wie in der 3D-Vorschau)
+function logoMm() {
+  const bw = D.logoBox.x1 - D.logoBox.x0, bh = D.logoBox.y1 - D.logoBox.y0 + extra();
+  const s = Math.min(bw / logoImg.width, bh / logoImg.height);
+  return { b: logoImg.width * s, h: logoImg.height * s };
+}
+// Gravurvorlage: weißer Grund, dunkel = tiefer gebrannt
+function gravurMaske() {
+  const m = logoMm(), c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(m.b * 10)); c.height = Math.max(1, Math.round(m.h * 10));
+  const g = c.getContext('2d'); g.drawImage(logoImg, 0, 0, c.width, c.height);
+  const id = g.getImageData(0, 0, c.width, c.height), a = id.data;
+  for (let i = 0; i < a.length; i += 4) {
+    const lum = (a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11) / 255, v = Math.round(255 * (1 - Math.min(1, (1 - lum) * (a[i + 3] / 255))));
+    a[i] = a[i + 1] = a[i + 2] = v; a[i + 3] = 255;
+  }
+  g.putImageData(id, 0, 0);
+  return c.toDataURL('image/png');
+}
+// Vorschaubild: immer von vorne und im Hochformat, egal wie der Kunde gerade gedreht hat
+function vorschauBild() {
+  const pos = camera.position.clone(), asp = camera.aspect, pr = renderer.getPixelRatio(), guertel = belts.visible;
+  renderer.setPixelRatio(1); renderer.setSize(1200, 1600, false); camera.aspect = 0.75; camera.updateProjectionMatrix();
+  camera.position.set(0, 0, 1750); camera.lookAt(0, 0, 0); belts.visible = true;
+  renderer.render(scene, camera);
+  const url = renderer.domElement.toDataURL('image/jpeg', 0.88);
+  belts.visible = guertel; renderer.setPixelRatio(pr); camera.position.copy(pos); camera.aspect = asp; camera.updateProjectionMatrix();
+  camera.lookAt(controls.target); fit(); controls.update(); renderer.render(scene, camera);
+  return url;
+}
+
+function zusammenfassung(nr) {
+  const k = kontakt();
+  const L = [owner(curName) + ' Gürtelhalter aus Holz', 'Anfrage-Nummer: ' + nr, '',
+    'Von:      ' + k.name, 'E-Mail:   ' + k.mail, 'Telefon:  ' + (k.telefon || '–'), '',
     'Name oben: ' + (curName || '(ohne Namen)') + (curName ? ' – Schrift ' + SCHRIFT_LABEL[schriftName] : ''),
     'Feld unter dem Namen: ' + (fieldMode === 'tkd' ? 'TAEKWONDO (ausgeschnitten) – Schrift ' + SCHRIFT_LABEL[schriftFeld]
       : fieldMode === 'text' ? (fieldText || 'TAEKWONDO') + ' (ausgeschnitten) – Schrift ' + SCHRIFT_LABEL[schriftFeld]
-      : 'Logo graviert, ' + cm(logoH) + ' cm hoch (Logo bitte als Bild mitschicken)'),
+      : 'Logo graviert' + (logoImg ? ', ca. ' + cm(logoMm().b) + ' × ' + cm(logoMm().h) + ' cm (im Anhang)' : ' – Logo fehlt noch, bitte nachfragen')),
     '', 'Gürtel von oben nach unten:'];
   curWords.forEach((w, i) => L.push((i + 1) + '. ' + (w || '(kein Wort)') + ' – ' + curColors[i] + (curVisible[i] ? '' : ' (in der Vorschau ausgeblendet)')));
-  L.push('', 'Preis: ' + (fieldMode === 'logo' ? '89 € (mit Logo-Gravur)' : '79 €'));
-  L.push('', 'Erstellt mit der 3D-Vorschau von Holzflair Ortenau');
+  L.push('', 'Preis laut Seite: ' + preis() + ' €' + (fieldMode === 'logo' ? ' (mit Logo-Gravur)' : ''), '', 'Nachricht:', k.text || '–');
   return L.join('\n');
 }
-const sendBtn = document.getElementById('send'), sent = document.getElementById('sent'), sendTxt = document.getElementById('sendtxt');
-sendBtn.onclick = () => {
-  save();
-  const text = summary();
-  const fallback = () => {
-    sendTxt.value = text; sendTxt.hidden = false; sendTxt.focus(); sendTxt.select();
-    sent.textContent = 'Bitte den markierten Text kopieren und in WhatsApp oder eine Mail an Holzflair Ortenau einfügen.'; sent.hidden = false;
+
+const textBytes = t => new TextEncoder().encode(t);
+function urlBytes(url) {
+  const bin = atob(url.slice(url.indexOf(',') + 1)), a = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  return a;
+}
+function bytesB64(a) {
+  let s = '';
+  for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function neueNummer() {
+  const z = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint8Array(6);
+  crypto.getRandomValues(r);
+  return 'TKD-' + Array.from(r, v => z[v % z.length]).join('');
+}
+const ENDUNG = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/svg+xml': 'svg', 'image/webp': 'webp', 'image/gif': 'gif', 'image/bmp': 'bmp', 'image/avif': 'avif' };
+// Logo-Datei im Original; unbekannte oder sehr große Formate werden als PNG mitgeschickt
+function logoAnhang() {
+  const typ = (logoDatei.url.match(/^data:([^;,]+)/) || [])[1];
+  if (ENDUNG[typ] && logoDatei.url.length < 8e6) return { endung: ENDUNG[typ], url: logoDatei.url };
+  const f = Math.min(1, 2400 / Math.max(logoImg.width, logoImg.height)), c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(logoImg.width * f)); c.height = Math.max(1, Math.round(logoImg.height * f));
+  c.getContext('2d').drawImage(logoImg, 0, 0, c.width, c.height);
+  return { endung: 'png', url: c.toDataURL('image/png') };
+}
+
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(a) { let c = ~0; for (let i = 0; i < a.length; i++) c = CRC[(c ^ a[i]) & 255] ^ (c >>> 8); return (~c) >>> 0; }
+function zip(dateien) {   // einfaches ZIP ohne Kompression (Notfall-Weg per Mail)
+  const teile = [], verz = [];
+  let pos = 0, vlen = 0;
+  const d = new Date(), zeit = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), tag = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of dateien) {
+    const n = textBytes(f.name), c = crc32(f.bytes), len = f.bytes.length, h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(10, zeit, true); h.setUint16(12, tag, true);
+    h.setUint32(14, c, true); h.setUint32(18, len, true); h.setUint32(22, len, true); h.setUint16(26, n.length, true);
+    teile.push(h.buffer, n, f.bytes);
+    const z = new DataView(new ArrayBuffer(46));
+    z.setUint32(0, 0x02014b50, true); z.setUint16(4, 20, true); z.setUint16(6, 20, true); z.setUint16(8, 0x0800, true); z.setUint16(12, zeit, true); z.setUint16(14, tag, true);
+    z.setUint32(16, c, true); z.setUint32(20, len, true); z.setUint32(24, len, true); z.setUint16(28, n.length, true); z.setUint32(42, pos, true);
+    verz.push(z.buffer, n);
+    pos += 30 + n.length + len; vlen += 46 + n.length;
+  }
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, dateien.length, true); e.setUint16(10, dateien.length, true); e.setUint32(12, vlen, true); e.setUint32(16, pos, true);
+  return new Blob([...teile, ...verz, e.buffer], { type: 'application/zip' });
+}
+
+let paket = null;
+const merkmal = () => JSON.stringify([kontakt(), curName, curWords, curColors, curVisible, fieldMode, fieldText, logoH, schriftName, schriftFeld, logoDatei && [logoDatei.name, logoDatei.url.length]]);
+function bauePaket() {
+  const m = merkmal();
+  if (paket && paket.merkmal === m) return paket;   // unveränderter Entwurf behält seine Nummer (keine doppelte Mail)
+  clearTimeout(rbTimer); rebuild();
+  const nr = neueNummer(), k = kontakt(), basis = 'Guertelhalter_' + nr, dateien = [];
+  dateien.push({ name: basis + '_Vorschau_3D.jpg', bytes: urlBytes(vorschauBild()) });
+  const e = {
+    version: 1, anfrage_nr: nr, produkt: 'Gürtelhalter Taekwondo', kontakt: { name: k.name, mail: k.mail, telefon: k.telefon }, nachricht: k.text,
+    name: curName, schrift_name: schriftName,
+    feld: { art: fieldMode, text: fieldMode === 'logo' ? '' : fieldMode === 'tkd' ? 'TAEKWONDO' : (fieldText || 'TAEKWONDO'), schrift: schriftFeld },
+    reihen: curWords.map((w, i) => ({ wort: w, farbe: curColors[i], sichtbar: curVisible[i] })),
+    preis_eur: preis(),
   };
+  if (fieldMode === 'logo') {
+    e.logo = { feld_hoehe_mm: Math.round(logoH) };
+    if (logoImg && logoDatei) {
+      const l = logoAnhang(), mm = logoMm();
+      Object.assign(e.logo, { datei: basis + '_Logo.' + l.endung, gravur_maske_png: basis + '_Gravurmaske_weiss.png', breite_mm: +mm.b.toFixed(1), hoehe_mm: +mm.h.toFixed(1) });
+      dateien.push({ name: e.logo.datei, bytes: urlBytes(l.url) });
+      dateien.push({ name: e.logo.gravur_maske_png, bytes: urlBytes(gravurMaske()) });
+    }
+  }
+  const text = zusammenfassung(nr);
+  dateien.push({ name: basis + '_Entwurf.json', bytes: textBytes(JSON.stringify(e, null, 2)) });
+  dateien.push({ name: basis + '_Anfrage.txt', bytes: textBytes('﻿' + text.replace(/\n/g, '\r\n')) });
+  const betreff = 'Anfrage Gürtelhalter Taekwondo (' + (curName || 'ohne Namen') + ') – ' + k.name + ' [' + nr + ']';
+  return (paket = { id: nr, merkmal: m, betreff, text, dateien, zipName: basis + '.zip' });
+}
+
+const sendBtn = $('send'), sent = $('sent');
+const status = (art, text) => { sent.className = art; sent.textContent = text; sent.hidden = !text; };
+function frage(titel, text, knoepfe) {
+  return new Promise(res => {
+    const d = $('frage'), box = $('frageKnoepfe');
+    $('frageTitel').textContent = titel; $('frageText').textContent = text; box.textContent = '';
+    for (const [beschriftung, wert] of knoepfe) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = beschriftung;
+      b.onclick = () => { d.close(); res(wert); };
+      box.appendChild(b);
+    }
+    d.oncancel = () => res(false);
+    d.showModal();
+  });
+}
+async function pruefe() {
+  const k = kontakt();
+  const fehlt = [['kName', 'deinen Namen', k.name], ['kMail', 'eine gültige E-Mail-Adresse', /^[^@\s,;<>"]+@[^@\s,;<>"]+\.[^@\s,;<>"]+$/.test(k.mail)]].filter(f => !f[2]);
+  for (const id of ['kName', 'kMail']) $(id).classList.toggle('fehlt', fehlt.some(f => f[0] === id));
+  if (fehlt.length) { status('warn', 'Bitte noch ' + fehlt.map(f => f[1]).join(' und ') + ' eintragen.'); $(fehlt[0][0]).focus(); return false; }
+  if (fieldMode === 'logo' && !logoImg) {
+    const ohne = await frage('Noch kein Logo ausgewählt', 'Du hast „Logo“ gewählt, aber noch keine Datei ausgesucht. Du kannst das Logo auch später per Mail nachschicken.', [['Logo auswählen', false], ['Ohne Logo senden', true]]);
+    if (!ohne) { flw.scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
+  }
+  status('', '');
+  return true;
+}
+let sendet = false;
+async function absenden() {
+  if (sendet) return;
+  sendet = true;
   try {
-    navigator.clipboard.writeText(text).then(() => {
-      sendTxt.hidden = true;
-      sent.textContent = 'Kopiert! Jetzt einfach in WhatsApp oder eine Mail an Holzflair Ortenau einfügen' + (fieldMode === 'logo' ? ' und das Logo als Bild mitschicken.' : '.');
-      sent.hidden = false;
-    }, fallback);
-  } catch (e) { fallback(); }
+    if (!await pruefe()) return;
+    save();
+    sendBtn.disabled = true; sendBtn.textContent = 'Wird gesendet …';
+    status('', '');
+    try {
+      const p = bauePaket();
+      const body = JSON.stringify({ id: p.id, betreff: p.betreff, text: p.text, mail: kontakt().mail, falle: $('kFalle').checked ? '1' : '', dateien: p.dateien.map(d => ({ name: d.name, daten: bytesB64(d.bytes) })) });
+      if (body.length > 20e6) throw new Error('zu gross');
+      const ab = new AbortController(), uhr = setTimeout(() => ab.abort(), 90000);
+      let antwort;
+      try {
+        const r = await fetch(SENDE_URL, { method: 'POST', signal: ab.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+        if (!r.ok) throw new Error('Antwort ' + r.status);
+        antwort = await r.json();
+      } finally { clearTimeout(uhr); }
+      if (!antwort || !antwort.ok) throw new Error((antwort && antwort.grund) || 'abgelehnt');
+      status('ok', '✓ Angekommen! Anfrage-Nummer ' + p.id);
+      $('mailWeg').hidden = true;
+      frage('Dein Entwurf ist angekommen!', 'Vielen Dank! Holzflair Ortenau meldet sich persönlich bei dir. Anfrage-Nummer ' + p.id, [['Fertig', true]]);
+    } catch (e) {
+      console.warn(e);
+      status('warn', 'Das direkte Senden hat gerade nicht geklappt. So kommt dein Entwurf trotzdem an:');
+      $('mailWeg').hidden = false;
+      $('mailWeg').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  } finally {
+    sendet = false; sendBtn.disabled = false; sendBtn.textContent = 'Meinen Gürtelhalter an Holzflair Ortenau senden';
+  }
+}
+sendBtn.onclick = absenden;
+$('bPaket').onclick = async () => {
+  if (!await pruefe()) return;
+  const p = bauePaket(), a = document.createElement('a');
+  a.href = URL.createObjectURL(zip(p.dateien)); a.download = p.zipName; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  status('ok', 'Heruntergeladen: ' + p.zipName + '. Jetzt die E-Mail öffnen und die Datei anhängen.');
 };
+$('bMail').onclick = () => {
+  if (!paket || paket.merkmal !== merkmal()) { status('warn', 'Bitte zuerst Schritt 1: Datei herunterladen.'); return; }
+  const body = '>>> Bitte die Datei ' + paket.zipName + ' aus deinen Downloads anhängen. <<<\n\n' + paket.text.slice(0, 900);
+  location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(paket.betreff) + '&body=' + encodeURIComponent(body);
+};
+for (const id of ['kName', 'kMail']) $(id).addEventListener('input', () => $(id).classList.remove('fehlt'));
+for (const b of document.querySelectorAll('[data-recht]')) b.onclick = () => $(b.dataset.recht).showModal();
+for (const b of document.querySelectorAll('dialog .zu')) b.onclick = () => b.closest('dialog').close();
+
 addEventListener('resize', fit);
 (function loop() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
 window.__ready = true;
