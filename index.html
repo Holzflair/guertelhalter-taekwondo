@@ -140,7 +140,7 @@
   <p class="nojs" id="nojs"><b>Du siehst nur die Vorschau?</b> Zum Gestalten muss die Seite im Internet-Browser laufen. Am iPhone zeigt WhatsApp die Datei nur als Vorschau, dort tippst du einfach hier: <a class="golink" href="https://guertelhalter.holzflair-ortenau.de/" target="_blank" rel="noopener">Gürtelhalter im Browser gestalten →</a><br>Am Android-Handy: Datei antippen → „Öffnen mit …“ → Chrome.</p>
   <button id="go" type="button">Jetzt gestalten →</button>
   <p class="nojs" id="gowait" hidden>Die 3D-Ansicht lädt noch – einen Moment …</p>
-  <div class="preis">Preis 79 € · mit Logo-Gravur 89 €</div>
+  <div class="preis">Preis 69 € · mit Logo-Gravur 79 €</div>
   <div class="brand">Mit Herz, Handwerk und Laserliebe · Werkstatt in Neuried-Altenheim</div>
   <div class="ruf">Fragen? Ruf mich gerne an: <b>Daniel Parden</b><br>
    <a href="tel:+4915565477743">+49 155 65477743</a> (auch WhatsApp) · <a href="mailto:kontakt@holzflair-ortenau.de">kontakt@holzflair-ortenau.de</a></div>
@@ -202,7 +202,7 @@
   <small>Beim Senden werden dein Entwurf, deine Angaben und dein Logo über Google an Holzflair Ortenau übertragen. <button type="button" class="recht" data-recht="mDatenschutz">Datenschutz</button> · <button type="button" class="recht" data-recht="mImpressum">Impressum</button></small>
  </div>
  <p class="note">Deine Änderungen merkt sich die Seite auf diesem Gerät. Die echte Laserdatei macht Holzflair Ortenau nach deinem Entwurf.</p>
- <div class="kontakt"><b id="preis">Preis 79 €</b> · mit Logo-Gravur 89 €<br>Fragen? Daniel Parden · Holzflair Ortenau · Tel./WhatsApp <a href="https://wa.me/4915565477743" target="_blank" rel="noopener">+49 155 65477743</a> · <a href="mailto:kontakt@holzflair-ortenau.de?subject=Mein%20G%C3%BCrtelhalter%20aus%20Holz" target="_blank" rel="noopener">kontakt@holzflair-ortenau.de</a></div>
+ <div class="kontakt"><b id="preis">Preis 69 €</b> · mit Logo-Gravur 79 €<br>Fragen? Daniel Parden · Holzflair Ortenau · Tel./WhatsApp <a href="https://wa.me/4915565477743" target="_blank" rel="noopener">+49 155 65477743</a> · <a href="mailto:kontakt@holzflair-ortenau.de?subject=Mein%20G%C3%BCrtelhalter%20aus%20Holz" target="_blank" rel="noopener">kontakt@holzflair-ortenau.de</a></div>
 </div>
 <dialog id="frage" aria-labelledby="frageTitel"><h2 id="frageTitel"></h2><p id="frageText"></p><div class="knoepfe" id="frageKnoepfe"></div></dialog>
 <dialog id="mImpressum" aria-label="Impressum"><h2>Impressum</h2>
@@ -570,7 +570,7 @@ const $ = id => document.getElementById(id);
 const titleCase = s => s.toLowerCase().replace(/(^|[\s-])(\S)/g, (m, a, b) => a + b.toUpperCase());
 const owner = n => { if (!n) return 'Mein'; const t = titleCase(n); return /[sßxz]$/i.test(t) ? t + '’' : t + 's'; };
 const cm = mm => (mm / 10).toFixed(1).replace('.', ',');
-const preis = () => fieldMode === 'logo' ? 89 : 79;
+const preis = () => fieldMode === 'logo' ? 79 : 69;
 const kontakt = () => ({ name: $('kName').value.trim(), mail: $('kMail').value.trim(), telefon: $('kTel').value.trim(), text: $('kText').value.trim() });
 
 // Größe des Logos auf der Platte in mm (gleiche Rechnung wie in der 3D-Vorschau)
